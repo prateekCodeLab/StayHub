@@ -81,10 +81,12 @@
           <p class="card-text mb-3"> <%= review.content %> </p>
         </div>
         
-        <form class="mb-3" method="POST" action="/listings/<%= listingData._id %>/review/<%= review._id %>?_method=DELETE">
-          <button class="btn btn-sm btn-dark">Delete</button>
-        </form>
-  
+        <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+          <form class="mb-3" method="POST" action="/listings/<%= listingData._id %>/review/<%= review._id %>?_method=DELETE">
+            <button class="btn btn-sm btn-dark">Delete</button>
+          </form>
+        <% } %>
+
        </div>
       <% } %>
     </div>
